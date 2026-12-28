@@ -229,6 +229,85 @@
 				height: 28px;
 			}
 		}
+
+		/* Publications Category Filter */
+		.pub-filter-bar {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 16px;
+			margin: 10px 0 14px;
+			border-bottom: 1px solid #d8dee9;
+			font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+		}
+
+		.pub-filter-btn {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			padding: 3px 2px 6px;
+			margin-bottom: -1px;
+			background: none;
+			border: 0;
+			border-bottom: 2px solid transparent;
+			color: #64748b;
+			font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+			font-size: 11.5px;
+			font-weight: 500;
+			letter-spacing: 0.015em;
+			cursor: pointer;
+			transition: color 0.14s ease, border-color 0.14s ease;
+		}
+
+		.pub-filter-btn:hover {
+			color: #054095;
+		}
+
+		.pub-filter-btn.is-active {
+			color: #054095;
+			font-weight: 600;
+			border-bottom-color: #054095;
+		}
+
+		#pub-list {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+			margin-bottom: 10px;
+		}
+
+		#pub-list .pub-item {
+			margin-top: 0 !important;
+			animation: pubFadeIn 0.2s ease-out;
+		}
+
+		#pub-list .pub-item.pub-hidden {
+			display: none;
+		}
+
+		.pub-cat-tag {
+			display: inline-block;
+			margin-left: 8px;
+			padding: 1px 6px;
+			border-radius: 3px;
+			background: rgba(5, 64, 149, 0.08);
+			color: #054095;
+			font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+			font-size: 10.5px;
+			font-weight: 600;
+			vertical-align: middle;
+		}
+
+		@keyframes pubFadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(4px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
 	</style>
 		<script>
 			(function () {
@@ -538,28 +617,48 @@
 							</div>
 						</div> -->
 
-						<div
-							style="text-align: center; position: relative; margin-bottom: 50px; margin-top: 20px;">
-							<span
-								style="position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); background-color: rgba(128, 128, 128, 0.3); padding: 0 10px;">
-								<!-- <b>Full List (Selected papers are highlighted)</b> -->
-								<b>Full List</b>
-							</span>
-							<!-- <hr style="border: 0; height: 1px; background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); width: 100%;"> -->
+						<div class="pub-filter-bar" role="tablist" aria-label="Filter publications by topic">
+							<button type="button" class="pub-filter-btn is-active" role="tab" aria-selected="true" data-filter="ALL">ALL</button>
+							<button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-filter="UAV">UAV</button>
+							<button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-filter="PointCloud">PointCloud</button>
+							<button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-filter="Embodied AI">Embodied AI</button>
 						</div>
-						<!-- <div style="background-color: #edf2fd; padding-left: 20px; padding-right: 20px">
-					<p><b>First/Co-First Author:</b> CVPR × 2 (1 Highlight), ACL × 1, ECCV
-						Workshop × 1 (1 Best Paper), ICLR Workshop × 1, Technical Report × 1,
-						<i>Under Review × 2</i>
-					</p>
-					<p><b>Co-author:</b> CVPR × 1, ACL × 1, RSS × 1, ICARM × 1, <i>Under
-							Review × 1</i></p>
-					<p>High-Starred GitHub Projects × 3 (1 > 6k Stars, 1 > 1000 Stars, 1 >
-						800 Stars)</p>
-				</div> -->
 
 				<!-- -------------------论文------------------------ -->
-				 <table id="tbPublications" width="100%" cellspacing='0' style="background-color: #ffffdf;">
+				<div id="pub-list">
+				 <table id="tbPublications" class="pub-item" data-category="Embodied AI" width="100%" cellspacing='0' style="background-color: #ffffdf;">
+							<tbody>
+								<!--########################-->
+								<tr style="width: 100%;">
+									<td width="200px" style="padding-top: 10px; padding-bottom: 10px">
+										<div class="container">
+											<img src="./files/work/embodichain-architecture-animated.svg" width="180px"
+												alt="EmbodiChain Architecture"
+												style="box-shadow: 4px 4px 4px #888888; margin-left: 10px; margin-right: 10px; background: #ffffff;">
+										</div>
+									</td>
+									<td style="padding: 10px">
+										<b style="font-size: 15px; color: #054095;">EmbodiChain: Generative Simulation and Model Learning for Physical AI</b>
+										<div style="height: 5px;"></div>
+										<div style="font-size: 12px"><div
+											style="color: red; display: inline;"><b>Technical Report 2026</b></div><span class="pub-cat-tag">Embodied AI</span></div>
+										<div style="height: 5px;"></div>
+										<div style="font-size: 12px">
+											<a href="https://arxiv.org/pdf/2612.18550"
+												target="_blank">📄 Report</a> /
+											<a href="https://dexforce.github.io/embodichain-site/"
+												target="_blank">📚 Website</a> /
+											<a href="https://github.com/DexForce/EmbodiChain"
+												target="_blank">👾 Code</a> /
+											<a href="https://dexforce.github.io/EmbodiChain/main/index.html"
+												target="_blank">📖 Docs</a>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+				 <table id="tbPublications" class="pub-item" data-category="Embodied AI" width="100%" cellspacing='0' style="background-color: #ffffdf;">
 							<tbody>
 								<!--########################-->
 								<tr style="width: 100%;">
@@ -584,7 +683,7 @@
 										<div style="font-size: 12px">Runyi Zhao, <u><b>Ruixin Wu</b></u>, Hongrui Zhang, Chengkun Le, Ang Li, Ruixing Jin, Yueci Deng, Yingying Guo, Lihe Ding, Shaocong Dong, Tianfan Xue, Yanjun Gao, Yudong Luo, Pascal Poupart, Simo Wu, Kui Jia, Wei-shi Zheng, Guiliang Liu.
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px"><div
-											style="color: red; display: inline;"><b>NeruIPS 2026 Competition</b></div></div>
+											style="color: red; display: inline;"><b>NeruIPS 2026 Competition</b></div><span class="pub-cat-tag">Embodied AI</span></div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px">
 											<a href="./files/paper/[2026 NeruIPS Competition] RoboSynChallenge-report.pdf"
@@ -603,7 +702,7 @@
 							</tbody>
 						</table>
 
-						<table id="tbPublications" width="100%" cellspacing='0' style="background-color: #ffffdf;">
+						<table id="tbPublications" class="pub-item" data-category="UAV" width="100%" cellspacing='0' style="background-color: #ffffdf;">
 							<tbody>
 								<!--########################-->
 								<tr style="width: 100%;">
@@ -620,7 +719,7 @@
 										<!-- <div style="font-size: 12px"><u><b>Ruixin Wu</b></u></div> -->
 										<!-- <div style="height: 5px;"></div> -->
 										<div style="font-size: 12px"><div
-											style="color: red; display: inline;"><b>Coming soon</b></div></div>
+											style="color: red; display: inline;"><b>Coming soon</b></div><span class="pub-cat-tag">UAV</span></div>
 										<div style="height: 5px;"></div>
 										<!-- <div style="font-size: 12px">
 											<a href="./files/paper/[2026 RAL] Diffusion-Based mmWave Radar Point Cloud Enhancement Driven by Range Images.pdf"
@@ -636,7 +735,7 @@
 						</table>
 
 
-						<table id="tbPublications" width="100%" cellspacing='0' style="background-color: #ffffdf;">
+						<table id="tbPublications" class="pub-item" data-category="PointCloud" width="100%" cellspacing='0' style="background-color: #ffffdf;">
 							<tbody>
 								<!--########################-->
 								<tr style="width: 100%;">
@@ -666,7 +765,7 @@
 										<div style="font-size: 12px"><u><b>Ruixin Wu</b></u><sup>*</sup>, Zihan Li<sup>*</sup>, Jin Wang<sup>†</sup>, Zhi Zheng, Xiangyu Xu, Kaixiang Huang, Guodong Lu</div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px"><div
-											style="color: red; display: inline;"><b>IEEE RAL 2026</b></div></div>
+											style="color: red; display: inline;"><b>IEEE RAL 2026</b></div><span class="pub-cat-tag">PointCloud</span></div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px">
 											<a href="./files/paper/[2026 RAL] Diffusion-Based mmWave Radar Point Cloud Enhancement Driven by Range Images.pdf"
@@ -684,7 +783,7 @@
 
 
 
-						<table id="tbPublications" width="100%" cellspacing='0'
+						<table id="tbPublications" class="pub-item" data-category="UAV" width="100%" cellspacing='0'
 							style="background-color: #ffffdf;">
 							<tbody>
 								<!--########################-->
@@ -712,7 +811,7 @@
 											Huan Yu, Guodong Lu</div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px"><div
-											style="color: red; display: inline;"><b>IEEE RAL 2025</b></div></div>
+											style="color: red; display: inline;"><b>IEEE RAL 2025</b></div><span class="pub-cat-tag">UAV</span></div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px">
 												<a href="./files/paper/[2025 RAL] Tailless_Flapping-Wing_Robot_With_Bio-Inspired_Elastic_Passive_Legs_for_Multi-Modal_Locomotion.pdf"
@@ -725,7 +824,7 @@
 							</tbody>
 						</table>
 
-						<table id="tbPublications" width="100%" cellspacing='0' style="background-color: #ffffdf;">
+						<table id="tbPublications" class="pub-item" data-category="UAV" width="100%" cellspacing='0' style="background-color: #ffffdf;">
 							<tbody>
 								<!--########################-->
 								<tr style="width: 100%;">
@@ -744,7 +843,7 @@
 											<u><b>Ruixin Wu</b></u><sup>*</sup>, Jin Wang<sup>†</sup>, Chuanqi Hu, Zhi Zheng, Jun Meng, Guodong Lu</div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px"><div
-												style="color: red; display: inline;"><b>IEEE ICM 2025</b></div></div>
+												style="color: red; display: inline;"><b>IEEE ICM 2025</b></div><span class="pub-cat-tag">UAV</span></div>
 										<div style="height: 5px;"></div>
 										<div style="font-size: 12px"><a
 												href="./files/paper/[2025 ICM] Multi-Quadrotor Cooperative Encirclement and Capture Approach in Obstacle Environments.pdf"
@@ -754,6 +853,43 @@
 								</tr>
 							</tbody>
 						</table>
+						</div>
+
+						<script>
+							(function () {
+								var bar = document.querySelector('.pub-filter-bar');
+								var items = Array.prototype.slice.call(document.querySelectorAll('#pub-list .pub-item'));
+								if (!bar || !items.length) return;
+								var buttons = Array.prototype.slice.call(bar.querySelectorAll('.pub-filter-btn'));
+
+								function catsOf(el) {
+									return (el.getAttribute('data-category') || '')
+										.split(',')
+										.map(function (s) { return s.trim(); })
+										.filter(Boolean);
+								}
+
+								function applyFilter(filter) {
+									buttons.forEach(function (btn) {
+										var active = btn.getAttribute('data-filter') === filter;
+										btn.classList.toggle('is-active', active);
+										btn.setAttribute('aria-selected', String(active));
+									});
+									items.forEach(function (el) {
+										var show = filter === 'ALL' || catsOf(el).indexOf(filter) !== -1;
+										el.classList.toggle('pub-hidden', !show);
+									});
+								}
+
+								bar.addEventListener('click', function (e) {
+									var btn = e.target.closest('.pub-filter-btn');
+									if (!btn) return;
+									applyFilter(btn.getAttribute('data-filter'));
+								});
+
+								applyFilter('ALL');
+							})();
+						</script>
 
 						<i style="font-size: 12px"><b>*</b> Equal contribution. <b>†</b>
 							Corresponding author.</i>
