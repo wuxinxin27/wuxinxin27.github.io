@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Pick the language before the first paint, so the loading line never swaps
+     mid-flight. Matches engine/lang.js: ?lang, saved choice, then browser. -->
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('homecraft-lang')}catch(e){}var l=q==='en'||q==='zh'?q:(s==='en'||s==='zh'?s:(((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.lang=l==='en'?'en':'zh-CN';window.__homecraftLang=l})();</script>
+<meta name="theme-color" content="#7fb2e8">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Ruixin Wu's 3D Home (武瑞鑫)</title>
+<meta name="description" content="Interactive 3D voxel homepage of Ruixin Wu (武瑞鑫) — Ph.D. Student @ CUHK-Shenzhen &amp; SLAI, Robotics &amp; Embodied AI Researcher.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ruixin Wu's 3D Home (武瑞鑫)">
+<meta property="og:description" content="Ph.D. Student @ CUHK-Shenzhen &amp; SLAI · Embodied AI, RL &amp; Robotics.">
+<meta property="og:image" content="assets/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="engine/style.css">
+<style>
+  .about-foot { flex-wrap: wrap; }
+  .station-card {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    padding: 20px 22px;
+    border: 8px solid transparent;
+    border-image: var(--mc-frame) 4 fill / 8px;
+    max-height: min(68dvh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html[lang="en"] .bilingual[lang="zh-CN"],
+  html:not([lang="en"]) .bilingual[lang="en"] {
+    display: none !important;
+  }
+  .station-card ul.list { margin-top: 4px; }
+  .station-card .list li { padding: 10px 0; }
+  .station-card .list strong { display: block; margin-bottom: 2px; }
+  .station-card .list small { color: var(--ink-soft); font-size: 13px; }
+</style>
+<script type="importmap">{"imports":{
+  "three":"./vendor/three/three.module.min.js",
+  "@engine/":"./engine/",
+  "@world/":"./world/",
+  "@config":"./home.config.js"
+}}</script>
+</head>
+<body>
+<main id="world" aria-label="Ruixin Wu's 3D Home"></main>
+
+<div id="loading"><div class="loading-logo" data-loading-logo aria-hidden="true"></div><div class="bar" role="progressbar" aria-label="加载世界" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><i></i></div><span class="loading-status"><span lang="zh-CN">加载中 8%</span><span lang="en">Loading 8%</span></span></div>
+
+<section id="pages">
+  <h1 class="plain-title">Ruixin Wu's 3D Home (武瑞鑫)</h1>
+
+  <article class="page" data-station="blog" data-icon="blog" data-embed="../?embed=1">
+    <h2 data-en="2D Homepage">2D 主页</h2>
+    <p><a href="../" data-en="Switch to classic 2D academic homepage">返回经典 2D 个人学术主页</a></p>
+  </article>
+
+  <article class="page" data-station="about">
+    <h2 data-en="About Me">关于我</h2>
+    <div class="about">
+      <div class="portrait">
+        <img src="assets/portrait.jpg" alt="Ruixin Wu (武瑞鑫)" loading="lazy">
+      </div>
+      <div class="about-text" lang="zh-CN">
+        <p>你好！我是 <strong>武瑞鑫 (Ruixin Wu)</strong>，目前是香港中文大学（深圳）计算机科学博士生（EDeM Lab，导师：刘桂良教授），自 2026 年 9 月起与深圳河套学院（SLAI）联合培养。</p>
+        <p>此前我于浙江大学机械工程学院 DreamLab 获得硕士学位，于哈尔滨工业大学机器人工程专业获得学士学位，并曾在美团无人机路径规划与调度算法组（北斗计划）及浙大 FAST-Lab 实习。</p>
+        <p>我的研究聚焦于机器人领域，涵盖具身智能、强化学习、运动规划与毫米波雷达感知。</p>
+        <div class="about-foot">
+          <a class="mc-button" href="../files/CV-Ruixin%20Wu-English%20Version.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="mc-button" href="../">2D 主页</a>
+          <a class="mc-button" href="#contact" data-open="phone">关注</a>
+          <a class="mc-button" href="#mailbox" data-open="mailbox">留言</a>
+        </div>
+      </div>
+      <div class="about-text" lang="en">
+        <p>Hi! I am <strong>Ruixin Wu (武瑞鑫)</strong>, a Ph.D. student in Computer Science at The Chinese University of Hong Kong, Shenzhen (EDeM Lab, supervised by Prof. Guiliang Liu), in a joint program with Shenzhen Loop Area Institute (SLAI) since Sep. 2026.</p>
+        <p>Previously, I earned my M.S. at DreamLab, Zhejiang University (ZJU) and B.E. in Robot Engineering at Harbin Institute of Technology (HIT), with research &amp; algorithm internships at Meituan UAV (Beidou Program) and ZJU FAST-Lab.</p>
+        <p>My research focuses on robotics, including embodied AI, reinforcement learning, path planning, and mmWave radar perception.</p>
+        <div class="about-foot">
+          <a class="mc-button" href="../files/CV-Ruixin%20Wu-English%20Version.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="mc-button" href="../">2D Page</a>
+          <a class="mc-button" href="#contact" data-open="phone">Follow</a>
+          <a class="mc-button" href="#mailbox" data-open="mailbox">Mailbox</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="page" data-station="works">
+    <h2 data-en="Research &amp; Works">科研与成果</h2>
+    <ul class="store">
+      <li data-work="robosyn">
+        <div class="listing">
+          <img src="assets/works/robosyn-icon.png" alt="RoboSynChallenge" width="64" height="64">
+          <div>
+            <h3>RoboSynChallenge</h3>
+            <p data-en="NeurIPS 2026 Competition · Generalizing Synthesized Manipulation Skills">NeurIPS 2026 竞赛 · 面向真实世界灵巧操作的合成技能泛化</p>
+          </div>
+          <a class="mc-button get" href="https://robosyn-bench.net/" target="_blank" rel="noopener" data-en="Site">网站</a>
+        </div>
+        <div class="shots">
+          <img src="assets/works/robosyn.jpg" alt="RoboSynChallenge pipeline" width="900" height="368" loading="lazy">
+        </div>
+        <div class="links">
+          <a href="../files/paper/%5B2026%20NeruIPS%20Competition%5D%20RoboSynChallenge-report.pdf" target="_blank" rel="noopener" data-en="Paper">论文</a>
+          <a href="https://github.com/EDEM-AI/RoboSynChallenge/" target="_blank" rel="noopener" data-en="Code">代码</a>
+          <a href="https://edem-ai.github.io/RoboSynChallenge/html/" target="_blank" rel="noopener" data-en="Tutorial">教程</a>
+          <a href="https://huggingface.co/RoboSynChallenge/datasets/" target="_blank" rel="noopener" data-en="Dataset">数据集</a>
+        </div>
+      </li>
+
+      <li data-work="radar">
+        <div class="listing">
+          <img src="assets/works/radar-icon.png" alt="Diffusion-Based mmWave Radar" width="64" height="64">
+          <div>
+            <h3>Diffusion-Based Radar</h3>
+            <p data-en="IEEE RAL 2026 · Range-Image-Driven mmWave Radar Point Cloud Enhancement">IEEE RAL 2026 · 基于距离像扩散模型的毫米波雷达点云增强</p>
+          </div>
+          <a class="mc-button get" href="https://arxiv.org/pdf/2503.02300v2" target="_blank" rel="noopener" data-en="arXiv">arXiv</a>
+        </div>
+        <div class="shots">
+          <img src="assets/works/radar.jpg" alt="Diffusion-Based mmWave Radar Point Cloud Enhancement" width="800" height="450" loading="lazy">
+        </div>
+        <div class="links">
+          <a href="../files/paper/%5B2026%20RAL%5D%20Diffusion-Based%20mmWave%20Radar%20Point%20Cloud%20Enhancement%20Driven%20by%20Range%20Images.pdf" target="_blank" rel="noopener" data-en="Paper">论文</a>
+          <a href="../files/work/%5B2026%20RAL%5D%20Diffusion_Radar.mp4" target="_blank" rel="noopener" data-en="Video">视频</a>
+        </div>
+      </li>
+
+      <li data-work="fsri">
+        <div class="listing">
+          <img src="assets/works/fsri-icon.png" alt="FSRI UAV Interception" width="64" height="64">
+          <div>
+            <h3>FSRI (Coming Soon)</h3>
+            <p data-en="Flow-based Semantic-aware Robust Interception for UAV Dynamic Targets">面向无人机动态目标的流式语义感知鲁棒拦截方法</p>
+          </div>
+          <a class="mc-button get" href="../" data-en="2D Page">2D 主页</a>
+        </div>
+        <div class="shots">
+          <img src="assets/works/fsri.jpg" alt="FSRI end-to-end UAV interception overview" width="900" height="355" loading="lazy">
+        </div>
+      </li>
+
+      <li data-work="flapping">
+        <div class="listing">
+          <img src="assets/works/flapping-icon.png" alt="Tailless Flapping-Wing Robot" width="64" height="64">
+          <div>
+            <h3>Flapping-Wing Robot</h3>
+            <p data-en="IEEE RAL 2025 · Tailless Flapping-Wing Robot with Bio-Inspired Passive Legs">IEEE RAL 2025 · 仿生弹性被动腿无尾扑翼多模态运动机器人</p>
+          </div>
+          <a class="mc-button get" href="../files/paper/%5B2025%20RAL%5D%20Tailless_Flapping-Wing_Robot_With_Bio-Inspired_Elastic_Passive_Legs_for_Multi-Modal_Locomotion.pdf" target="_blank" rel="noopener" data-en="Paper">论文</a>
+        </div>
+        <div class="shots">
+          <img src="assets/works/flapping.jpg" alt="Tailless Flapping-Wing Robot" width="800" height="450" loading="lazy">
+        </div>
+        <div class="links">
+          <a href="../files/work/%5B2025%20RAL%5D%20Tailess_Flapping_Wing.mp4" target="_blank" rel="noopener" data-en="Video">视频</a>
+        </div>
+      </li>
+
+      <li data-work="quadrotor">
+        <div class="listing">
+          <img src="assets/works/quadrotor-icon.png" alt="Multi-Quadrotor Capture" width="64" height="64">
+          <div>
+            <h3>Multi-Quadrotor Capture</h3>
+            <p data-en="IEEE ICM 2025 · Cooperative Encirclement and Capture in Obstacles">IEEE ICM 2025 · 障碍环境下的多四旋翼协同围捕方法</p>
+          </div>
+          <a class="mc-button get" href="../files/paper/%5B2025%20ICM%5D%20Multi-Quadrotor%20Cooperative%20Encirclement%20and%20Capture%20Approach%20in%20Obstacle%20Environments.pdf" target="_blank" rel="noopener" data-en="Paper">论文</a>
+        </div>
+        <div class="shots">
+          <img src="assets/works/quadrotor.jpg" alt="Multi-Quadrotor Cooperative Encirclement" width="800" height="450" loading="lazy">
+        </div>
+      </li>
+    </ul>
+  </article>
+
+  <article class="page" data-station="lab" data-icon="lab">
+    <h2 data-en="Education &amp; Internships">学术与实习经历</h2>
+    <div class="station-card">
+      <div class="bilingual" lang="zh-CN">
+        <h3>教育背景</h3>
+        <ul class="list">
+          <li><strong>香港中文大学（深圳） &amp; 深圳河套学院（SLAI）</strong><small>2026.09 – 至今 · 计算机科学联合培养博士生 · EDeM Lab（导师：刘桂良教授）</small></li>
+          <li><strong>浙江大学（ZJU）</strong><small>2023.09 – 2026.06 · 机械工程硕士 · DreamLab（导师：陆国栋教授）</small></li>
+          <li><strong>哈尔滨工业大学（HIT）</strong><small>2019.09 – 2023.06 · 机器人工程学士 · GPA 93.58/100（排名 2/43）</small></li>
+        </ul>
+        <h3>实习经历</h3>
+        <ul class="list">
+          <li><strong>美团（Meituan）· 无人机路径规划与调度算法组</strong><small>2025.05 – 2025.07 · 北斗计划算法策略实习生 · 北京</small></li>
+          <li><strong>浙大 FAST-Lab（湖州）</strong><small>2024.12 – 2025.02 · 科研助理 · 浙江湖州</small></li>
+        </ul>
+      </div>
+      <div class="bilingual" lang="en">
+        <h3>Education</h3>
+        <ul class="list">
+          <li><strong>CUHK-Shenzhen &amp; Shenzhen Loop Area Institute (SLAI)</strong><small>Sep. 2026 – Present · Joint Ph.D. in Computer Science · EDeM Lab (Prof. Guiliang Liu)</small></li>
+          <li><strong>Zhejiang University (ZJU)</strong><small>Sep. 2023 – Jun. 2026 · M.S. in Mechanical Engineering · DreamLab (Prof. Guodong Lu)</small></li>
+          <li><strong>Harbin Institute of Technology (HIT)</strong><small>Sep. 2019 – Jun. 2023 · B.E. in Robot Engineering · GPA 93.58/100 (Rank 2/43)</small></li>
+        </ul>
+        <h3>Internships</h3>
+        <ul class="list">
+          <li><strong>Meituan · UAV Path Planning &amp; Scheduling Algorithm Group</strong><small>May 2025 – Jul. 2025 · Algorithm Strategy Intern (Beidou Program), Beijing</small></li>
+          <li><strong>ZJU FAST-Lab</strong><small>Dec. 2024 – Feb. 2025 · Research Assistant, Huzhou</small></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="page" data-station="writing" data-icon="honors">
+    <h2 data-en="Honors &amp; Awards">荣誉与奖项</h2>
+    <div class="station-card">
+      <div class="bilingual" lang="zh-CN">
+        <ul class="feats">
+          <li data-icon="medal" data-frame="challenge"><h3>国家奖学金</h3><p>2022 · 本科生国家奖学金</p></li>
+          <li data-icon="cap" data-frame="goal"><h3>黑龙江省优秀毕业生 &amp; 浙大优秀研究生</h3><p>2023 黑龙江省优秀毕业生 · 2024 浙江大学优秀研究生及综合优秀奖</p></li>
+          <li data-icon="honors" data-frame="goal"><h3>低空经济与机器人竞赛</h3><p>2024 美团第二届低空经济智能飞行管理挑战赛决赛 · 2022 全国大学生机械创新设计大赛三等奖 · 2022 光电设计竞赛东北赛区一等奖 · 2022 美赛 ICM H 奖</p></li>
+        </ul>
+      </div>
+      <div class="bilingual" lang="en">
+        <ul class="feats">
+          <li data-icon="medal" data-frame="challenge"><h3>National Scholarship</h3><p>2022 · Undergraduate National Scholarship</p></li>
+          <li data-icon="cap" data-frame="goal"><h3>Outstanding Graduate Honors</h3><p>2023 Outstanding Graduate of Heilongjiang Province · 2024 Outstanding Graduate Student of ZJU</p></li>
+          <li data-icon="honors" data-frame="goal"><h3>Competition Awards</h3><p>2024 Finalist, Meituan Low-Altitude Economy Flight Challenge · 2022 National Mechanical Innovation 3rd Prize · Optoelectronic Design 1st Prize (Northeast) · COMAP ICM Honorable Mention</p></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="page" id="contact" data-station="contact">
+    <h2 data-en="Follow">关注与联系</h2>
+    <ul class="contact">
+      <li data-app="github"><span>GitHub</span><a href="https://github.com/wuxinxin27" target="_blank" rel="noopener">wuxinxin27</a><p data-en="Robotics &amp; Embodied AI code">机器人与具身智能开源项目</p></li>
+      <li data-app="site"><span>Scholar</span><a href="https://scholar.google.com/citations?user=utiOMsMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><p data-en="Publications &amp; citations">学术论文与引用</p></li>
+      <li data-app="blog"><span data-en="2D Page">2D 主页</span><a href="../" target="_blank" rel="noopener">wuxinxin27.github.io</a><p data-en="Classic 2D academic homepage">经典 2D 个人学术主页</p></li>
+      <li data-app="wechat"><span data-en="WeChat">微信</span><a href="../files/my_wechat.png" target="_blank" rel="noopener" data-en="QR Code">二维码</a><p data-en="Scan to connect">扫码添加微信交流</p></li>
+      <li data-app="mail"><span data-en="Email">邮件</span><a href="mailto:22325053@zju.edu.cn">22325053@zju.edu.cn</a><p data-en="Academic collaboration &amp; say hi">学术交流或打个招呼</p></li>
+    </ul>
+  </article>
+
+  <article class="page" id="mailbox" data-station="mailbox">
+    <h2 data-en="Mailbox">留言</h2>
+    <form class="mailbox" action="mailto:22325053@zju.edu.cn" method="post" enctype="text/plain">
+      <input name="subject" maxlength="80" required placeholder="主题" aria-label="主题，必填" data-en-placeholder="Subject" data-en-label="Subject (required)">
+      <textarea name="message" rows="6" maxlength="1000" required placeholder="输入文字" aria-label="输入文字" data-en-placeholder="Write something" data-en-label="Write something"></textarea>
+      <input name="contact" maxlength="120" required autocomplete="email" placeholder="联系方式（必填，邮箱或微信等）" aria-label="联系方式，必填" data-en-placeholder="Email or other contact (required)" data-en-label="How to reach you (required)">
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="mailbox-foot"><button class="mc-button" type="submit" data-en="Send">发送</button></div>
+      <p class="mailbox-status" role="status" aria-live="polite"></p>
+    </form>
+  </article>
+
+</section>
+
+<!-- file:// cannot load ES modules. -->
+<script>
+if (location.protocol === 'file:') {
+  const zh = /^zh/i.test(navigator.language), note = document.createElement('aside');
+  note.id = 'startupNotice';
+  note.innerHTML = zh
+    ? '<h2>请用本地服务器打开</h2><p>直接双击打开时，浏览器无法加载 3D 世界模块。请在仓库根目录启动本地静态服务器（例如 <code>python -m http.server 8000</code>），然后访问 <code>http://localhost:8000/3d/</code>。</p><p><a class="mc-button" href="../index.html">返回 2D 主页</a></p>'
+    : '<h2>Open through a local server</h2><p>Browsers cannot load 3D ES modules directly from <code>file://</code>. Start a local static server from the repo root (e.g. <code>python -m http.server 8000</code>) and visit <code>http://localhost:8000/3d/</code>.</p><p><a class="mc-button" href="../index.html">Back to 2D Homepage</a></p>';
+  document.getElementById('pages').before(note);
+  document.getElementById('loading')?.remove();
+  document.body.classList.add('plain');
+}
+</script>
+<noscript><style>#world,#hud,#loading{display:none}#pages{display:block}</style></noscript>
+<script type="module" src="engine/ui/loading-logo.js"></script>
+<script type="module" src="engine/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": {
+    "zh": "武瑞鑫的 3D 主页",
+    "en": "Ruixin Wu's 3D Home"
+  },
+  "url": "https://wuxinxin27.github.io/3d/",
+  "logo": "assets/logo.png",
+  "intro": {
+    "zh": "港中大（深圳）& 河套学院联培博士生，研究具身智能、强化学习与机器人",
+    "en": "Ph.D. Student @ CUHK-Shenzhen & SLAI · Embodied AI, RL & Robotics"
+  },
+  "lang": ["zh", "en"],
+  "homecraft": true
+}
